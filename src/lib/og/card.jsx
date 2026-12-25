@@ -202,15 +202,14 @@ export async function loadFonts() {
 
 /**
  * The homepage avatar, inlined as a data URI: Satori can't fetch remote
- * images, and this is the light-theme file the header itself uses (the card is
- * always rendered on paper, so the dark variant never applies).
+ * images, and this is the same black icon the header uses in both themes.
  */
 export async function loadAvatar() {
   let { readFile } = await import('node:fs/promises')
   let { join } = await import('node:path')
 
   let bytes = await readFile(
-    join(process.cwd(), 'src/images/avatarPrakharSmall.jpeg'),
+    join(process.cwd(), 'src/images/avatarPrakharSmallBlack.jpeg'),
   )
 
   return `data:image/jpeg;base64,${bytes.toString('base64')}`
@@ -220,9 +219,8 @@ export async function loadAvatar() {
 const FADE = 0.48
 
 /**
- * A run of the header's avatar square, bordered and hard-shadowed exactly like
- * AvatarContainer, fading out across the row. Stands in for a title on cards
- * that don't need one.
+ * A run of the header's avatar square, bordered and hard-shadowed, fading out
+ * across the row. Stands in for a title on cards that don't need one.
  */
 export function AvatarStrip({ src, count = 6, size = 104 }) {
   return (

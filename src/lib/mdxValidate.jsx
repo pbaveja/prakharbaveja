@@ -22,7 +22,7 @@ const previewComponents = {
     <figure className="not-prose my-6">
       <DiagramSvg data={props.data || {}} />
       {props.data?.caption && (
-        <figcaption className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-3 text-sm text-muted">
           {props.data.caption}
         </figcaption>
       )}

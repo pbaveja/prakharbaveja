@@ -32,8 +32,8 @@ const MIN_NODE_HEIGHT = 40
 const MIN_GROUP_SIZE = 60
 
 const inputClass =
-  'w-full rounded-md border-2 border-zinc-900 bg-white px-2 py-1 text-sm text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
-const labelClass = 'flex flex-col gap-1 text-xs font-medium text-zinc-800 dark:text-zinc-200'
+  'w-full rounded-none border border-rule bg-white px-2 py-1 text-sm text-heading focus:border-accent focus:outline-none dark:bg-zinc-900'
+const labelClass = 'flex flex-col gap-1 text-xs text-body'
 
 function newId(prefix = 'n') {
   return typeof crypto?.randomUUID === 'function'
@@ -46,10 +46,10 @@ function ToolButton({ active, ...props }) {
     <button
       type="button"
       className={
-        'rounded-md border-2 border-zinc-900 px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 dark:border-zinc-100 ' +
+        'border px-2.5 py-1 text-xs transition-colors disabled:opacity-50 ' +
         (active
-          ? 'bg-zinc-800 text-zinc-100 dark:bg-zinc-700'
-          : 'bg-white text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200')
+          ? 'border-accent text-accent'
+          : 'border-rule text-body hover:text-accent')
       }
       {...props}
     />
@@ -58,7 +58,7 @@ function ToolButton({ active, ...props }) {
 
 function CheckField({ label, checked, onChange }) {
   return (
-    <label className="flex items-center gap-2 text-xs font-medium text-zinc-800 dark:text-zinc-200">
+    <label className="flex items-center gap-2 text-xs text-body">
       <input type="checkbox" checked={Boolean(checked)} onChange={onChange} />
       {label}
     </label>
@@ -290,8 +290,8 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col rounded-md border-2 border-zinc-900 bg-white p-6 shadow-brutal dark:border-zinc-100 dark:bg-zinc-900 dark:shadow-brutal-dark">
-        <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Build a diagram</h2>
+      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col border border-rule bg-paper p-6 dark:bg-ink">
+        <h2 className="font-serif text-2xl text-heading">Build a diagram</h2>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <ToolButton
@@ -330,7 +330,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                 setHeight(preset.height)
               }
             }}
-            className="rounded-md border-2 border-zinc-900 bg-white px-2 py-1 text-xs text-zinc-900 dark:border-zinc-100 dark:bg-zinc-900 dark:text-zinc-100"
+            className="rounded-none border border-rule bg-white px-2 py-1 text-xs text-heading focus:border-accent focus:outline-none dark:bg-zinc-900"
           >
             {CANVAS_PRESETS.map((preset) => (
               <option key={preset.label} value={`${preset.width}x${preset.height}`}>
@@ -339,7 +339,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
             ))}
           </select>
 
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs text-muted">
             {mode === 'add-node' && 'Click the canvas to place a box.'}
             {mode === 'add-group' && 'Click where the panel’s top-left corner goes.'}
             {mode === 'connect' &&
@@ -378,7 +378,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                         rx={8}
                         fill="transparent"
                         className={
-                          isSelected ? 'cursor-grab stroke-blue-500' : 'cursor-grab stroke-transparent'
+                          isSelected ? 'cursor-grab stroke-accent' : 'cursor-grab stroke-transparent'
                         }
                         strokeWidth={2}
                         onPointerDown={(event) => startDrag(event, 'group', group.id, box)}
@@ -390,7 +390,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                           width={14}
                           height={14}
                           rx={2}
-                          className="cursor-nwse-resize fill-blue-500"
+                          className="cursor-nwse-resize fill-accent"
                           onPointerDown={(event) => startResize(event, 'group', group.id, box)}
                         />
                       )}
@@ -415,7 +415,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                       x2={to.cx}
                       y2={to.cy}
                       strokeWidth={isSelected ? 4 : 10}
-                      className={isSelected ? 'stroke-blue-500' : 'stroke-transparent'}
+                      className={isSelected ? 'stroke-accent' : 'stroke-transparent'}
                       onClick={(event) => {
                         event.stopPropagation()
                         setSelection({ kind: 'edge', id: edge.id })
@@ -440,7 +440,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                         fill="transparent"
                         className={
                           'cursor-grab ' +
-                          (isSelected || isConnectSource ? 'stroke-blue-500' : 'stroke-transparent')
+                          (isSelected || isConnectSource ? 'stroke-accent' : 'stroke-transparent')
                         }
                         strokeWidth={2}
                         onPointerDown={(event) => startDrag(event, 'node', node.id, box)}
@@ -453,7 +453,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                           width={14}
                           height={14}
                           rx={2}
-                          className="cursor-nwse-resize fill-blue-500"
+                          className="cursor-nwse-resize fill-accent"
                           onPointerDown={(event) => startResize(event, 'node', node.id, box)}
                         />
                       )}
@@ -473,7 +473,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
             </label>
 
             {warnings.length > 0 && (
-              <ul className="mt-3 list-disc space-y-1 rounded-md border-2 border-amber-500 bg-amber-50 p-3 pl-7 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+              <ul className="mt-3 list-disc space-y-1 border border-amber-500 bg-amber-50 p-3 pl-7 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
                 {warnings.map((warning) => (
                   <li key={warning}>{warning}</li>
                 ))}
@@ -545,10 +545,10 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                             updateChildren(selectedNode, next)
                           }}
                           className={
-                            'rounded border-2 border-zinc-900 px-1.5 text-xs dark:border-zinc-100 ' +
+                            'border px-1.5 text-xs ' +
                             (child.state === 'later'
-                              ? 'bg-zinc-800 text-zinc-100'
-                              : 'bg-white text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300')
+                              ? 'border-accent bg-accent text-on-accent'
+                              : 'border-rule text-body')
                           }
                         >
                           ⌛
@@ -562,7 +562,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                               selectedNode.children.filter((_, i) => i !== index),
                             )
                           }
-                          className="rounded border-2 border-zinc-900 bg-white px-1.5 text-xs text-zinc-700 dark:border-zinc-100 dark:bg-zinc-900 dark:text-zinc-300"
+                          className="border border-rule px-1.5 text-xs text-body hover:text-accent"
                         >
                           ×
                         </button>
@@ -593,9 +593,9 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                         onClick={() => patchNode(selectedNode.id, { role: key, color: undefined })}
                         style={{ backgroundColor: NODE_STYLES[key].swatch }}
                         className={
-                          'h-6 w-6 rounded-full border-2 border-zinc-900 dark:border-zinc-100' +
+                          'h-6 w-6 rounded-full border border-zinc-900/40 dark:border-zinc-100/40' +
                           ((selectedNode.role || selectedNode.color || 'grey') === key
-                            ? ' ring-2 ring-blue-500 ring-offset-1'
+                            ? ' ring-2 ring-accent ring-offset-1 ring-offset-paper dark:ring-offset-ink'
                             : '')
                         }
                       />
@@ -650,7 +650,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
                     className={inputClass}
                   />
                 </label>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="text-xs text-muted">
                   Drag the panel to move it, or its corner to resize. Panels only group boxes
                   visually — a box doesn’t have to belong to one.
                 </p>
@@ -725,7 +725,7 @@ export function DiagramBuilderModal({ open, onInsert, onClose }) {
             )}
 
             {!selection && (
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted">
                 Select a box, panel or arrow to edit it. Leave a box’s width and height on “auto”
                 and it sizes itself around its text.
               </p>

@@ -10,7 +10,7 @@ import { fetchJson } from '@/lib/fetchJson'
 const STATUS_STYLES = {
   visible: 'border-green-700 text-green-700 dark:border-green-400 dark:text-green-400',
   hidden: 'border-amber-600 text-amber-600 dark:border-amber-400 dark:text-amber-400',
-  deleted: 'border-zinc-400 text-zinc-500',
+  deleted: 'border-zinc-400 text-muted',
 }
 
 function ActionButton({ className, ...props }) {
@@ -18,7 +18,7 @@ function ActionButton({ className, ...props }) {
     <button
       type="button"
       className={clsx(
-        'border-2 border-black bg-white px-2 py-0.5 text-xs font-medium text-zinc-800 transition hover:bg-highlight hover:text-black disabled:opacity-50 dark:border-white dark:bg-zinc-900 dark:text-zinc-200',
+        'border border-rule px-2 py-0.5 text-xs text-body transition-colors hover:text-accent disabled:opacity-50',
         className,
       )}
       {...props}
@@ -88,7 +88,7 @@ export function CommentModeration({ comments, blocks }) {
 
       <ul className="mt-6 flex flex-col gap-3">
         {comments.length === 0 && (
-          <li className="text-sm text-zinc-500 dark:text-zinc-400">No comments match this filter.</li>
+          <li className="text-sm text-muted">No comments match this filter.</li>
         )}
         {comments.map((comment) => {
           let blockKind = comment.userId ? 'user_id' : 'ip_hash'
@@ -98,28 +98,28 @@ export function CommentModeration({ comments, blocks }) {
           return (
             <li
               key={comment.id}
-              className="border-2 border-zinc-900 p-4 shadow-brutal-sm dark:border-zinc-100 dark:shadow-brutal-sm-dark"
+              className="border border-rule p-4"
             >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                <span className="font-bold text-zinc-900 dark:text-zinc-100">{comment.authorName}</span>
-                <span className="text-xs text-zinc-500">
+                <span className="font-medium text-heading">{comment.authorName}</span>
+                <span className="text-xs text-muted">
                   {comment.userId ?? `guest · ip ${shortHash(comment.ipHash)}`}
                 </span>
                 <span
                   className={clsx(
-                    'border-2 px-1.5 text-[0.6875rem] font-bold uppercase leading-4',
+                    'border px-1.5 text-[0.6875rem] uppercase leading-4',
                     STATUS_STYLES[comment.status],
                   )}
                 >
                   {comment.status}
                 </span>
                 {comment.blocked && (
-                  <span className="border-2 border-red-600 px-1.5 text-[0.6875rem] font-bold uppercase leading-4 text-red-600">
+                  <span className="border border-red-600 px-1.5 text-[0.6875rem] uppercase leading-4 text-red-600">
                     blocked
                   </span>
                 )}
-                {comment.parentId && <span className="text-xs text-zinc-500">reply to #{comment.parentId}</span>}
-                <span className="ml-auto text-xs text-zinc-500">
+                {comment.parentId && <span className="text-xs text-muted">reply to #{comment.parentId}</span>}
+                <span className="ml-auto text-xs text-muted">
                   #{comment.id} · {new Date(comment.createdAt).toLocaleString('en-US')}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export function CommentModeration({ comments, blocks }) {
               <div className="mt-1 text-xs">
                 <Link
                   href={`/studio/comments?slug=${comment.slug}`}
-                  className="text-zinc-500 underline hover:text-black dark:hover:text-white"
+                  className="text-muted underline hover:text-accent"
                 >
                   {comment.slug}
                 </Link>
@@ -136,13 +136,13 @@ export function CommentModeration({ comments, blocks }) {
                   href={`/articles/${comment.slug}#comments`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-zinc-500 underline hover:text-black dark:hover:text-white"
+                  className="text-muted underline hover:text-accent"
                 >
                   view article
                 </a>
               </div>
 
-              <p className="mt-2 whitespace-pre-wrap break-words text-sm text-zinc-800 dark:text-zinc-200">
+              <p className="mt-2 whitespace-pre-wrap break-words text-sm text-body">
                 {comment.body.length > 500 ? `${comment.body.slice(0, 500)}…` : comment.body}
               </p>
 
@@ -181,20 +181,20 @@ export function CommentModeration({ comments, blocks }) {
         })}
       </ul>
 
-      <h2 className="mt-12 text-lg font-extrabold text-zinc-900 dark:text-zinc-100">Blocked</h2>
+      <h2 className="mt-12 font-serif text-2xl text-heading">Blocked</h2>
       <ul className="mt-3 flex flex-col gap-2">
         {blocks.length === 0 && (
-          <li className="text-sm text-zinc-500 dark:text-zinc-400">Nobody is blocked.</li>
+          <li className="text-sm text-muted">Nobody is blocked.</li>
         )}
         {blocks.map((entry) => (
           <li
             key={entry.id}
-            className="flex flex-wrap items-center gap-3 border-2 border-zinc-900 px-3 py-2 text-sm dark:border-zinc-100"
+            className="flex flex-wrap items-center gap-3 border border-rule px-3 py-2 text-sm"
           >
-            <span className="font-medium text-zinc-900 dark:text-zinc-100">
+            <span className="font-medium text-heading">
               {entry.kind === 'user_id' ? entry.value : `ip ${shortHash(entry.value)}`}
             </span>
-            {entry.reason && <span className="text-xs text-zinc-500">{entry.reason}</span>}
+            {entry.reason && <span className="text-xs text-muted">{entry.reason}</span>}
             <ActionButton
               className="ml-auto"
               disabled={pending === `block:${entry.value}`}

@@ -1,4 +1,4 @@
-import { JetBrains_Mono } from 'next/font/google'
+import { JetBrains_Mono, Source_Serif_4 } from 'next/font/google'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
@@ -9,6 +9,14 @@ import '@/styles/tailwind.css'
 const jetBrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
+})
+
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  // Optical sizing: the large titles get the finer display cut.
+  axes: ['opsz'],
+  variable: '--font-source-serif',
 })
 
 const title = 'Prakhar Baveja - Full Stack Software Engineer'
@@ -47,10 +55,10 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${jetBrainsMono.variable}`}
+      className={`h-full antialiased ${jetBrainsMono.variable} ${sourceSerif.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex h-full bg-paper dark:bg-ink">
+      <body className="flex min-h-full bg-paper text-body dark:bg-ink">
         <Providers>
           <div className="flex w-full">
             <Layout>{children}</Layout>

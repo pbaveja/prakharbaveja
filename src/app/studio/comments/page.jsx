@@ -18,7 +18,7 @@ export default async function StudioCommentsPage({ searchParams }) {
   return (
     <div className="mx-auto max-w-5xl px-4 py-16">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">Comments</h1>
+        <h1 className="title">Comments</h1>
         <Button href="/studio" variant="secondary">
           Back to Studio
         </Button>
@@ -36,8 +36,8 @@ export default async function StudioCommentsPage({ searchParams }) {
               href={`/studio/comments${params.size ? `?${params}` : ''}`}
               className={
                 active
-                  ? 'border-2 border-black bg-black px-2.5 py-1 capitalize text-white dark:border-white dark:bg-white dark:text-black'
-                  : 'border-2 border-black px-2.5 py-1 capitalize text-zinc-700 hover:bg-highlight hover:text-black dark:border-white dark:text-zinc-300'
+                  ? 'border border-accent px-2.5 py-1 capitalize text-accent'
+                  : 'border border-rule px-2.5 py-1 capitalize text-body transition-colors hover:text-accent'
               }
             >
               {filter.label}
@@ -47,7 +47,7 @@ export default async function StudioCommentsPage({ searchParams }) {
         {slug && (
           <Link
             href={`/studio/comments${status ? `?status=${status}` : ''}`}
-            className="ml-2 text-zinc-500 underline"
+            className="ml-2 text-muted underline"
           >
             Clear article filter ({slug})
           </Link>

@@ -13,7 +13,7 @@ import { fetchJson } from '@/lib/fetchJson'
 const GUEST_NAME_STORAGE_KEY = 'comments:guest-name'
 
 const inputClassName =
-  'w-full rounded-none border-2 border-black bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-highlight dark:border-white dark:bg-zinc-900 dark:text-zinc-100'
+  'w-full rounded-none border border-rule bg-transparent px-3 py-2 text-sm text-heading placeholder:text-muted focus:outline-none focus:border-accent'
 
 export function GoogleIcon(props) {
   return (
@@ -59,10 +59,10 @@ function TabButton({ active, ...props }) {
     <button
       type="button"
       className={clsx(
-        'border-2 border-black px-2.5 py-1 text-xs font-medium transition dark:border-white',
+        'border px-2.5 py-1 text-2xs uppercase tracking-[0.06em] transition-colors disabled:opacity-50',
         active
-          ? 'bg-black text-white dark:bg-white dark:text-black'
-          : 'bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800',
+          ? 'border-accent text-accent'
+          : 'border-rule text-muted hover:text-accent',
       )}
       {...props}
     />
@@ -98,7 +98,7 @@ export function ViewerBar({ viewer, onSignedOut }) {
   let [signingOut, setSigningOut] = useState(false)
 
   return (
-    <div className="flex items-center justify-between gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+    <div className="flex items-center justify-between gap-3 text-sm text-body">
       <span className="flex min-w-0 items-center gap-2">
         {viewer.image && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -108,11 +108,11 @@ export function ViewerBar({ viewer, onSignedOut }) {
             width={24}
             height={24}
             referrerPolicy="no-referrer"
-            className="h-6 w-6 flex-none border-2 border-black dark:border-white"
+            className="h-6 w-6 flex-none border border-rule"
           />
         )}
         <span className="truncate">
-          Commenting as <strong className="text-black dark:text-white">{viewer.name}</strong>
+          Commenting as <strong className="text-heading">{viewer.name}</strong>
         </span>
       </span>
       <button
@@ -124,7 +124,7 @@ export function ViewerBar({ viewer, onSignedOut }) {
           setSigningOut(false)
           onSignedOut()
         }}
-        className="flex-none underline decoration-2 underline-offset-2 hover:bg-highlight hover:text-black disabled:opacity-50"
+        className="flex-none underline underline-offset-2 hover:text-accent disabled:opacity-50"
       >
         Sign out
       </button>
@@ -185,8 +185,8 @@ export function CommentForm({ slug, viewer, parentId = null, onPosted, onCancel,
     <form onSubmit={submit} className="flex flex-col gap-3">
       {isGuest && (
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-name`} className="text-sm font-medium text-black dark:text-white">
-            Name <span className="font-normal text-zinc-500">(posting as a guest)</span>
+          <label htmlFor={`${id}-name`} className="text-sm text-heading">
+            Name <span className="text-muted">(posting as a guest)</span>
           </label>
           <input
             id={`${id}-name`}
@@ -230,7 +230,7 @@ export function CommentForm({ slug, viewer, parentId = null, onPosted, onCancel,
           <span
             className={clsx(
               'text-xs tabular-nums',
-              length > MAX_BODY_LENGTH ? 'font-bold text-red-600' : 'text-zinc-500',
+              length > MAX_BODY_LENGTH ? 'font-bold text-red-600' : 'text-muted',
             )}
           >
             {length}/{MAX_BODY_LENGTH}
@@ -248,7 +248,7 @@ export function CommentForm({ slug, viewer, parentId = null, onPosted, onCancel,
             className={clsx(inputClassName, 'resize-y')}
           />
         ) : (
-          <div className="min-h-[6rem] border-2 border-dashed border-black px-3 py-1 dark:border-white">
+          <div className="min-h-[6rem] border border-dashed border-rule px-3 py-1">
             <CommentBody>{body}</CommentBody>
           </div>
         )}

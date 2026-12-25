@@ -60,11 +60,11 @@ export function ImageUploadModal({ open, onInsert, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-md border-2 border-zinc-900 bg-white p-6 shadow-brutal dark:border-zinc-100 dark:bg-zinc-900 dark:shadow-brutal-dark">
-        <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+      <div className="w-full max-w-md border border-rule bg-paper p-6 dark:bg-ink">
+        <h2 className="font-serif text-2xl text-heading">
           Insert image
         </h2>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted">
           The image is committed to GitHub when you publish or save the article, not now.
         </p>
 
@@ -73,7 +73,7 @@ export function ImageUploadModal({ open, onInsert, onClose }) {
             type="file"
             accept="image/*"
             onChange={handleFileChange}
-            className="text-sm text-zinc-800 dark:text-zinc-200"
+            className="text-sm text-body"
           />
 
           {previewUrl && (
@@ -81,21 +81,21 @@ export function ImageUploadModal({ open, onInsert, onClose }) {
             <img
               src={previewUrl}
               alt=""
-              className="max-h-48 rounded-md border-2 border-zinc-900 object-contain dark:border-zinc-100"
+              className="max-h-48 border border-rule object-contain"
             />
           )}
 
-          <label className="flex flex-col gap-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+          <label className="flex flex-col gap-1 text-sm text-body">
             Alt text
             <input
               value={alt}
               onChange={(event) => setAlt(event.target.value)}
               placeholder="Describe the image"
-              className="rounded-md border-2 border-zinc-900 bg-white px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100"
+              className="rounded-none border border-rule bg-white px-3 py-2 text-sm text-heading focus:border-accent focus:outline-none dark:bg-zinc-900"
             />
           </label>
 
-          <div className="flex flex-col gap-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+          <div className="flex flex-col gap-1 text-sm text-body">
             Size
             <div className="flex flex-wrap gap-2">
               {SIZE_PRESETS.map((preset) => (
@@ -104,10 +104,10 @@ export function ImageUploadModal({ open, onInsert, onClose }) {
                   type="button"
                   onClick={() => setWidth(preset.width)}
                   className={
-                    'rounded-md border-2 border-zinc-900 px-2.5 py-1 text-xs font-medium transition dark:border-zinc-100 ' +
+                    'border px-2.5 py-1 text-xs transition-colors ' +
                     (width === preset.width
-                      ? 'bg-zinc-800 text-zinc-100 dark:bg-zinc-700'
-                      : 'bg-white text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200')
+                      ? 'border-accent text-accent'
+                      : 'border-rule text-body hover:text-accent')
                   }
                 >
                   {preset.label}

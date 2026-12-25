@@ -99,7 +99,7 @@ export function DiagramSvg({ data, nodes, edges, selectedNodeId, onNodeClick }) 
       // the diagram legible wherever it's rendered — `not-prose` strips the
       // article's typography, and the studio preview has no page font at all.
       // The text wrapping in diagramLayout assumes this monospace advance.
-      className="w-full rounded-md border-2 border-zinc-900 bg-white font-sans dark:border-zinc-100 dark:bg-zinc-900"
+      className="w-full border border-rule bg-white font-sans dark:bg-zinc-900"
     >
       <defs>
         <marker
@@ -224,7 +224,7 @@ export function DiagramSvg({ data, nodes, edges, selectedNodeId, onNodeClick }) 
                 width={box.w + 8}
                 height={box.h + 8}
                 rx={7}
-                className="fill-none stroke-blue-500"
+                className="fill-none stroke-accent"
                 strokeWidth={2}
               />
             )}

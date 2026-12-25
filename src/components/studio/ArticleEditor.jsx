@@ -63,10 +63,10 @@ function TabButton({ active, ...props }) {
     <button
       type="button"
       className={clsx(
-        'rounded-md border-2 border-zinc-900 px-3 py-1.5 text-sm font-medium transition dark:border-zinc-100',
+        'border px-3 py-1.5 text-2xs uppercase tracking-[0.06em] transition-colors',
         active
-          ? 'bg-zinc-800 text-zinc-100 shadow-brutal-sm dark:bg-zinc-700 dark:shadow-brutal-sm-dark'
-          : 'bg-white text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200',
+          ? 'border-accent text-accent'
+          : 'border-rule text-body hover:text-accent',
       )}
       {...props}
     />
@@ -77,7 +77,7 @@ function Field({ label, className, children }) {
   return (
     <label
       className={clsx(
-        'flex flex-col gap-1 text-sm font-medium text-zinc-800 dark:text-zinc-200',
+        'flex flex-col gap-1 text-sm text-body',
         className,
       )}
     >
@@ -88,7 +88,7 @@ function Field({ label, className, children }) {
 }
 
 const inputClassName =
-  'rounded-md border-2 border-zinc-900 bg-white px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+  'rounded-none border border-rule bg-white px-3 py-2 text-sm text-heading focus:border-accent focus:outline-none disabled:opacity-60 dark:bg-zinc-900'
 
 export function ArticleEditor({ mode, slug: initialSlug, sha, initialValues }) {
   let router = useRouter()
@@ -214,11 +214,11 @@ export function ArticleEditor({ mode, slug: initialSlug, sha, initialValues }) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-16">
-      <h1 className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+      <h1 className="title">
         {mode === 'edit' ? 'Edit article' : 'New article'}
       </h1>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 rounded-md border-2 border-zinc-900 p-6 shadow-brutal-sm dark:border-zinc-100 dark:shadow-brutal-sm-dark sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 border border-rule p-6 sm:grid-cols-2">
         <Field label="Title">
           <input
             value={title}
@@ -293,9 +293,9 @@ export function ArticleEditor({ mode, slug: initialSlug, sha, initialValues }) {
             />
           </div>
         ) : (
-          <div className="mt-3 min-h-[480px] rounded-md border-2 border-zinc-900 bg-white p-6 dark:border-zinc-100 dark:bg-zinc-900">
+          <div className="mt-3 min-h-[480px] border border-rule p-6">
             {previewLoading ? (
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm text-muted">
                 Rendering…
               </p>
             ) : (
@@ -306,7 +306,7 @@ export function ArticleEditor({ mode, slug: initialSlug, sha, initialValues }) {
       </div>
 
       {error && (
-        <p className="mt-4 whitespace-pre-wrap rounded-md border-2 border-red-600 bg-red-50 p-3 text-sm font-medium text-red-700 dark:border-red-400 dark:bg-red-950 dark:text-red-300">
+        <p className="mt-4 whitespace-pre-wrap border border-red-600 bg-red-50 p-3 text-sm font-medium text-red-700 dark:border-red-400 dark:bg-red-950 dark:text-red-300">
           {error}
         </p>
       )}

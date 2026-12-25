@@ -143,15 +143,16 @@ function useShareAction({ slug, title }) {
   return { canShare, copied, share }
 }
 
-/** The icon beside the date. */
+/** The text button beside the date. */
 export function ShareButton({ slug, title, className }) {
   let { canShare, copied, share } = useShareAction({ slug, title })
 
+  // Starts with the visible word, so voice control can find it by name.
   let label = canShare
     ? 'Share this article'
     : copied
-      ? 'Link copied'
-      : 'Copy a link to this article'
+      ? 'Copied the link'
+      : 'Share: copy a link to this article'
 
   return (
     <button
@@ -161,15 +162,12 @@ export function ShareButton({ slug, title, className }) {
       aria-label={label}
       aria-live="polite"
       className={clsx(
-        'group flex h-8 w-8 flex-none items-center justify-center border-2 border-black bg-white shadow-brutal-sm transition hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal active:translate-x-px active:translate-y-px active:shadow-none dark:border-white dark:bg-zinc-800 dark:shadow-brutal-sm-dark dark:hover:shadow-brutal-dark',
+        'uppercase tracking-[inherit] transition-colors hover:text-accent',
+        copied && 'text-accent',
         className,
       )}
     >
-      {copied ? (
-        <CheckIcon className="h-4 w-4 stroke-blue-600 dark:stroke-blue-400" />
-      ) : (
-        <ShareIcon className="h-4 w-4 stroke-zinc-500 transition group-hover:stroke-zinc-700 dark:stroke-zinc-400 dark:group-hover:stroke-zinc-200" />
-      )}
+      {copied && !canShare ? 'Copied' : 'Share'}
     </button>
   )
 }
@@ -196,13 +194,13 @@ function ShareLinkButton({ slug, title }) {
       <Icon
         className={clsx(
           'h-4 w-4',
-          copied && !canShare && 'stroke-blue-600 dark:stroke-blue-400',
+          copied && !canShare && 'text-accent',
         )}
       />
-      {/* Only the copy label swaps, and monospace makes a fixed character
-          width exact, so the row can't reflow underneath the confirmation. */}
+      {/* Only the copy label swaps, so hold its width (nine monospace
+          characters plus letter spacing) and the row can't reflow. */}
       <span
-        className={clsx('inline-block text-left', !canShare && 'min-w-[9ch]')}
+        className={clsx('inline-block text-left', !canShare && 'min-w-[10ch]')}
       >
         {label}
       </span>
@@ -238,11 +236,11 @@ export function ShareArticle({ slug, title }) {
   return (
     <section
       aria-labelledby="share-heading"
-      className="mt-16 border-t-2 border-black pt-6 dark:border-white"
+      className="mt-16 border-t border-rule pt-6"
     >
       <h2
         id="share-heading"
-        className="text-[0.6875rem] font-bold uppercase leading-4 tracking-wide text-zinc-500 dark:text-zinc-400"
+        className="label"
       >
         Share this
       </h2>

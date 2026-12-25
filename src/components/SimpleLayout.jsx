@@ -1,17 +1,23 @@
 import { Container } from '@/components/Container'
+import { Band } from '@/components/Frame'
 
-export function SimpleLayout({ title, intro, children }) {
+/**
+ * A title and intro, then the page's content. `flush` lets the content run to
+ * the edges of the frame, for lists and grids that draw their own rules.
+ */
+export function SimpleLayout({ title, intro, flush = false, children }) {
   return (
-    <Container className="mt-16 sm:mt-32">
-      <header className="max-w-3xl">
-        <h1 className="text-4xl font-extrabold tracking-tight text-black sm:text-5xl dark:text-white">
-          {title}
-        </h1>
-        <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-          {intro}
-        </p>
-      </header>
-      {children && <div className="mt-16 sm:mt-20">{children}</div>}
-    </Container>
+    <>
+      <Band as="header" className="px-5 pb-12 pt-14 sm:px-8 sm:pt-[4.5rem]">
+        <h1 className="title max-w-3xl text-balance">{title}</h1>
+        <p className="mt-5 max-w-2xl text-sm sm:text-base">{intro}</p>
+      </Band>
+      {children &&
+        (flush ? (
+          children
+        ) : (
+          <Container className="py-16">{children}</Container>
+        ))}
+    </>
   )
 }

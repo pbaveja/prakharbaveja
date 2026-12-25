@@ -7,28 +7,28 @@ import { formatDate } from '@/lib/formatDate'
 
 function Article({ article }) {
   return (
-    <article className="border-b-2 border-black py-8 last:border-b-0 dark:border-white">
+    <article className="border-b border-rule">
       <Link
         href={`/articles/${article.slug}`}
-        className="group block transition hover:translate-x-0.5"
+        className="group flex flex-col gap-3 px-5 py-7 sm:flex-row sm:gap-6 sm:px-8"
       >
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
-          <div className="order-2 flex flex-none flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 sm:order-1 sm:w-36 sm:flex-col sm:items-start dark:text-zinc-400">
-            <time dateTime={article.date} className="whitespace-nowrap">
-              {formatDate(article.date)}
-            </time>
-            <ArticleStats slug={article.slug} showComments={article.comments !== 'off'} />
-          </div>
-          <div className="order-1 min-w-0 flex-auto sm:order-2">
-            <h2 className="text-lg font-bold text-black dark:text-white">
-              <span className="transition group-hover:bg-blue-600 group-hover:px-0.5 group-hover:text-white dark:group-hover:bg-blue-500 dark:group-hover:text-black">
-                {article.title}
-              </span>
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-              {article.description}
-            </p>
-          </div>
+        <div className="order-2 flex flex-none flex-wrap gap-x-2 text-2xs text-muted sm:order-1 sm:w-44 sm:flex-col sm:pt-1.5">
+          <time dateTime={article.date} className="whitespace-nowrap">
+            {formatDate(article.date)}
+          </time>
+          <span aria-hidden="true" className="sm:hidden">
+            ·
+          </span>
+          <ArticleStats
+            slug={article.slug}
+            showComments={article.comments !== 'off'}
+          />
+        </div>
+        <div className="order-1 min-w-0 flex-auto sm:order-2">
+          <h2 className="font-serif text-[1.375rem] leading-snug tracking-[-0.01em] text-heading">
+            <span className="title-link">{article.title}</span>
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm">{article.description}</p>
         </div>
       </Link>
     </article>
@@ -48,9 +48,11 @@ export default async function ArticlesIndex() {
     <SimpleLayout
       title="Writing on software, programming, tech, and product."
       intro="All of my thoughts on programming, product and everything tech, collected in chronological order."
+      flush
     >
       <ArticleStatsProvider slugs={articles.map((article) => article.slug)}>
-        <div className="mt-4 max-w-3xl border-t-2 border-black dark:border-white">
+        {/* The last row's rule sits on top of the footer's. */}
+        <div className="-mb-px">
           {articles.map((article) => (
             <Article key={article.slug} article={article} />
           ))}

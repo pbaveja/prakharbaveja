@@ -36,14 +36,14 @@ export default function StudioLoginPage() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-4">
-      <h1 className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+      <h1 className="title">
         Studio
       </h1>
       <form
         onSubmit={handleSubmit}
-        className="mt-6 flex flex-col gap-4 rounded-md border-2 border-zinc-900 p-6 shadow-brutal-sm dark:border-zinc-100 dark:shadow-brutal-sm-dark"
+        className="mt-6 flex flex-col gap-4 border border-rule p-6"
       >
-        <label className="flex flex-col gap-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+        <label className="flex flex-col gap-1 text-sm text-body">
           Passphrase
           <input
             type="password"
@@ -51,7 +51,7 @@ export default function StudioLoginPage() {
             onChange={(event) => setPassword(event.target.value)}
             autoFocus
             required
-            className="rounded-md border-2 border-zinc-900 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100"
+            className="rounded-none border border-rule bg-white px-3 py-2 text-sm text-heading focus:border-accent focus:outline-none dark:bg-zinc-900"
           />
         </label>
         {error && (

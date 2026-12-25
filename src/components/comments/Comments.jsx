@@ -30,7 +30,7 @@ function addComment(threads, comment) {
 
 function Panel({ children }) {
   return (
-    <div className="border-2 border-black bg-white p-4 shadow-brutal-sm sm:p-6 dark:border-white dark:bg-zinc-900 dark:shadow-brutal-sm-dark">
+    <div className="border border-rule p-4 sm:p-6">
       {children}
     </div>
   )
@@ -66,11 +66,11 @@ export function Comments({ slug, mode, onCountChange }) {
     <section id="comments" aria-labelledby="comments-heading" className="mt-16 scroll-mt-24">
       <h2
         id="comments-heading"
-        className="flex items-baseline gap-2 text-2xl font-extrabold tracking-tight text-black dark:text-white"
+        className="flex items-baseline gap-2 font-serif text-[1.75rem] leading-9 tracking-[-0.015em] text-heading"
       >
         Comments
         {count !== null && (
-          <span className="text-base font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
+          <span className="font-sans text-base tracking-normal tabular-nums text-muted">
             ({formatExact(count)})
           </span>
         )}
@@ -79,7 +79,7 @@ export function Comments({ slug, mode, onCountChange }) {
       <div className="mt-6">
         <Panel>
           {isLoading ? (
-            <p className="text-sm text-zinc-500">Loading…</p>
+            <p className="text-sm text-muted">Loading…</p>
           ) : error ? (
             <p className="text-sm text-red-600 dark:text-red-400">
               Comments could not be loaded right now.
@@ -90,7 +90,7 @@ export function Comments({ slug, mode, onCountChange }) {
                 <ViewerBar viewer={viewer} onSignedOut={() => mutate()} />
               ) : (
                 <div className="flex flex-col gap-3">
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm text-body">
                     {mode === 'auth-only'
                       ? 'Sign in to join the conversation on this article.'
                       : 'Sign in to comment with your account, or post as a guest below.'}
@@ -107,14 +107,14 @@ export function Comments({ slug, mode, onCountChange }) {
       {data && (
         <ol className="mt-8 flex flex-col">
           {threads.length === 0 && (
-            <li className="text-sm text-zinc-500 dark:text-zinc-400">
+            <li className="text-sm text-muted">
               No comments yet. Be the first to share your thoughts.
             </li>
           )}
           {threads.map((thread) => (
             <li
               key={thread.id}
-              className="border-b-2 border-black py-5 first:pt-0 last:border-b-0 dark:border-white"
+              className="border-b border-rule py-5 first:pt-0 last:border-b-0"
             >
               <CommentItem
                 comment={thread}
@@ -125,7 +125,7 @@ export function Comments({ slug, mode, onCountChange }) {
                 onDelete={handleDelete}
               />
               {thread.replies.length > 0 && (
-                <ol className="ml-4 mt-4 flex flex-col gap-4 border-l-2 border-black pl-4 sm:ml-11 dark:border-white">
+                <ol className="ml-4 mt-4 flex flex-col gap-4 border-l border-rule pl-4 sm:ml-11">
                   {thread.replies.map((reply) => (
                     <li key={reply.id}>
                       <CommentItem

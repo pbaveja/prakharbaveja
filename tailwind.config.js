@@ -2,6 +2,10 @@ const typographyPlugin = require('@tailwindcss/typography')
 
 const typographyStyles = require('./typography')
 
+// Theme colors are CSS variables (src/styles/tailwind.css) holding a light and
+// a dark value, so `text-body` needs no matching `dark:` class.
+const themeColor = (name) => `rgb(var(--color-${name}) / <alpha-value>)`
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
@@ -9,6 +13,7 @@ module.exports = {
   plugins: [typographyPlugin],
   theme: {
     fontFamily: {
+      serif: ['var(--font-source-serif)', 'Georgia', 'serif'],
       sans: [
         'var(--font-jetbrains-mono)',
         'ui-monospace',
@@ -29,6 +34,7 @@ module.exports = {
       ],
     },
     fontSize: {
+      '2xs': ['0.75rem', { lineHeight: '1.25rem' }],
       xs: ['0.8125rem', { lineHeight: '1.5rem' }],
       sm: ['0.875rem', { lineHeight: '1.5rem' }],
       base: ['1rem', { lineHeight: '1.75rem' }],
@@ -45,16 +51,21 @@ module.exports = {
     },
     typography: typographyStyles,
     extend: {
+      screens: {
+        // Wide enough for the 1056px page frame and its corner markers.
+        frame: '1100px',
+      },
       colors: {
+        heading: themeColor('heading'),
+        body: themeColor('body'),
+        muted: themeColor('muted'),
+        rule: themeColor('rule'),
+        marker: themeColor('marker'),
+        accent: themeColor('accent'),
+        'on-accent': themeColor('on-accent'),
         paper: '#F9F8F6',
         ink: '#111110',
         highlight: '#FFE600',
-      },
-      boxShadow: {
-        brutal: '4px 4px 0 0 #000000',
-        'brutal-dark': '4px 4px 0 0 #ffffff',
-        'brutal-sm': '2px 2px 0 0 #000000',
-        'brutal-sm-dark': '2px 2px 0 0 #ffffff',
       },
     },
   },

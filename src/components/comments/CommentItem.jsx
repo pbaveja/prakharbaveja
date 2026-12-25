@@ -19,7 +19,7 @@ function Avatar({ comment }) {
         height={32}
         loading="lazy"
         referrerPolicy="no-referrer"
-        className="h-8 w-8 flex-none border-2 border-black bg-white dark:border-white"
+        className="h-8 w-8 flex-none border border-rule bg-white"
       />
     )
   }
@@ -28,7 +28,7 @@ function Avatar({ comment }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-8 w-8 flex-none items-center justify-center border-2 border-black bg-zinc-100 text-sm font-bold text-zinc-600 dark:border-white dark:bg-zinc-800 dark:text-zinc-300"
+      className="flex h-8 w-8 flex-none items-center justify-center border border-rule text-sm text-muted"
     >
       {initial}
     </span>
@@ -39,7 +39,7 @@ function Badge({ className, children }) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center border-2 px-1.5 text-[0.6875rem] font-bold uppercase leading-4 tracking-wide',
+        'inline-flex items-center border px-1.5 text-[0.6875rem] uppercase leading-4 tracking-[0.06em]',
         className,
       )}
     >
@@ -50,11 +50,11 @@ function Badge({ className, children }) {
 
 function AuthorBadge({ comment }) {
   if (comment.isAdmin) {
-    return <Badge className="border-black bg-highlight text-black">Author</Badge>
+    return <Badge className="border-accent text-accent">Author</Badge>
   }
   if (comment.isGuest) {
     return (
-      <Badge className="border-zinc-400 text-zinc-500 dark:border-zinc-500 dark:text-zinc-400">
+      <Badge className="border-rule text-muted">
         Guest
       </Badge>
     )
@@ -62,7 +62,7 @@ function AuthorBadge({ comment }) {
   if (comment.provider === 'github') {
     return (
       <span title="Signed in with GitHub">
-        <GitHubIcon className="h-3.5 w-3.5 fill-zinc-500 dark:fill-zinc-400" />
+        <GitHubIcon className="h-3.5 w-3.5 fill-muted" />
       </span>
     )
   }
@@ -80,7 +80,7 @@ function ActionButton(props) {
   return (
     <button
       type="button"
-      className="text-xs font-medium text-zinc-500 underline-offset-2 hover:bg-highlight hover:text-black hover:underline disabled:opacity-50 dark:text-zinc-400"
+      className="text-xs text-muted underline-offset-2 hover:text-accent hover:underline disabled:opacity-50"
       {...props}
     />
   )
@@ -111,7 +111,7 @@ export function CommentItem({ comment, slug, viewer, canReply, onPosted, onDelet
   return (
     <div className="flex gap-3">
       {comment.deleted ? (
-        <span className="h-8 w-8 flex-none border-2 border-dashed border-zinc-300 dark:border-zinc-600" />
+        <span className="h-8 w-8 flex-none border border-dashed border-rule" />
       ) : (
         <Avatar comment={comment} />
       )}
@@ -119,17 +119,17 @@ export function CommentItem({ comment, slug, viewer, canReply, onPosted, onDelet
       <div className="min-w-0 flex-auto">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
           {comment.deleted ? (
-            <span className="italic text-zinc-400 dark:text-zinc-500">[deleted]</span>
+            <span className="italic text-muted">[deleted]</span>
           ) : (
             <>
-              <span className="font-bold text-black dark:text-white">{comment.authorName}</span>
+              <span className="font-medium text-heading">{comment.authorName}</span>
               <AuthorBadge comment={comment} />
             </>
           )}
           <time
             dateTime={comment.createdAt}
             title={exactTime}
-            className="text-xs text-zinc-500 dark:text-zinc-400"
+            className="text-xs text-muted"
           >
             {formatRelativeTime(comment.createdAt)}
           </time>

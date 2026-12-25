@@ -31,7 +31,7 @@ const components = {
 
 export function CommentBody({ children }) {
   return (
-    <Prose className="prose-sm max-w-none break-words prose-p:my-2 prose-pre:my-2">
+    <Prose className="prose-sm max-w-none break-words prose-p:my-2 prose-pre:my-2 prose-blockquote:text-base">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         allowedElements={ALLOWED_ELEMENTS}

@@ -44,8 +44,8 @@ export function Diagram({ data }) {
       </div>
 
       {selectedNode?.detail && (
-        <div className="mt-3 rounded-md border-2 border-zinc-900 bg-white p-4 text-sm text-zinc-800 shadow-brutal-sm dark:border-zinc-100 dark:bg-zinc-900 dark:text-zinc-200 dark:shadow-brutal-sm-dark">
-          <p className="font-semibold text-zinc-900 dark:text-zinc-100">
+        <div className="mt-3 border border-rule p-4 text-sm">
+          <p className="font-serif text-lg text-heading">
             {selectedNode.label}
           </p>
           <p className="mt-1">{selectedNode.detail}</p>
@@ -53,7 +53,7 @@ export function Diagram({ data }) {
       )}
 
       {(data?.caption || overflowing) && (
-        <figcaption className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+        <figcaption className="mt-3 text-sm text-muted">
           {data?.caption}
           {overflowing && (
             <span className={data?.caption ? 'mt-1 block text-xs' : 'text-xs'}>

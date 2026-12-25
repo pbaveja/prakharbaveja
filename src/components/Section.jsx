@@ -6,12 +6,12 @@ export function Section({ title, children }) {
   return (
     <section
       aria-labelledby={id}
-      className="md:border-l-2 md:border-black md:pl-6 md:dark:border-white"
+      className="md:border-l md:border-rule md:pl-6"
     >
       <div className="grid max-w-3xl grid-cols-1 items-baseline gap-y-8 md:grid-cols-4">
         <h2
           id={id}
-          className="text-sm font-semibold text-zinc-800 dark:text-zinc-100"
+          className="label"
         >
           {title}
         </h2>

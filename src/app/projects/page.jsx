@@ -101,7 +101,9 @@ export default function Projects() {
               <h2 className="mt-5 font-serif text-[1.1875rem] leading-snug tracking-[-0.01em] text-heading">
                 <span className="title-link">{project.name}</span>
               </h2>
-              <p className="mb-5 mt-2 text-xs">{project.description}</p>
+              <p className="mb-5 mt-1.5 font-serif text-[0.9375rem] leading-6 text-muted">
+                {project.description}
+              </p>
               <p className="mt-auto text-2xs text-muted transition-colors group-hover:text-accent">
                 {project.link.label} <span aria-hidden="true">↗</span>
               </p>

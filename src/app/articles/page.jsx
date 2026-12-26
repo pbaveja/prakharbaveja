@@ -28,7 +28,9 @@ function Article({ article }) {
           <h2 className="font-serif text-[1.375rem] leading-snug tracking-[-0.01em] text-heading">
             <span className="title-link">{article.title}</span>
           </h2>
-          <p className="mt-2 max-w-2xl text-sm">{article.description}</p>
+          <p className="mt-1.5 line-clamp-3 max-w-2xl text-pretty font-serif text-[0.9375rem] leading-6 text-muted sm:line-clamp-none">
+            {article.description}
+          </p>
         </div>
       </Link>
     </article>

@@ -1,3 +1,5 @@
+import { PINNED_ARTICLE_PATH, parsePinnedFile } from '@/lib/pinnedArticle'
+
 const ARTICLES_DIR = 'src/app/articles'
 const API_ROOT = 'https://api.github.com'
 
@@ -50,10 +52,9 @@ export async function listArticleSlugs() {
   return entries.filter((entry) => entry.type === 'dir').map((entry) => entry.name)
 }
 
-/** Fetches one article's page.mdx content + blob sha, or null if it doesn't exist. */
-export async function getArticleFile(slug) {
+/** Fetches one file's content + blob sha, or null if it doesn't exist. */
+async function getFile(path, label) {
   const { owner, name, branch } = getConfig()
-  const path = `${ARTICLES_DIR}/${slug}/page.mdx`
   const response = await githubFetch(
     `/repos/${owner}/${name}/contents/${path}?ref=${branch}`,
   )
@@ -63,12 +64,23 @@ export async function getArticleFile(slug) {
   }
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch article "${slug}": ${response.status} ${await response.text()}`)
+    throw new Error(`Failed to fetch ${label}: ${response.status} ${await response.text()}`)
   }
 
   const data = await response.json()
   const content = Buffer.from(data.content, 'base64').toString('utf-8')
   return { content, sha: data.sha }
+}
+
+/** Fetches one article's page.mdx content + blob sha, or null if it doesn't exist. */
+export async function getArticleFile(slug) {
+  return getFile(`${ARTICLES_DIR}/${slug}/page.mdx`, `article "${slug}"`)
+}
+
+/** The slug of the article pinned to the homepage, or null. */
+export async function getPinnedSlug() {
+  const file = await getFile(PINNED_ARTICLE_PATH, 'the pinned article')
+  return file ? parsePinnedFile(file.content) : null
 }
 
 /**

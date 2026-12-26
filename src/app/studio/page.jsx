@@ -1,10 +1,8 @@
-import Link from 'next/link'
-
 import { Button } from '@/components/Button'
+import { ArticleList } from '@/components/studio/ArticleList'
 import { LogoutButton } from '@/components/studio/LogoutButton'
 import { parseArticleFile } from '@/lib/articleFile'
-import { formatDate } from '@/lib/formatDate'
-import { getArticleFile, listArticleSlugs } from '@/lib/github'
+import { getArticleFile, getPinnedSlug, listArticleSlugs } from '@/lib/github'
 
 // Always read the live repo state from GitHub, never a cached/prerendered
 // build — otherwise this list could go stale right after a publish.
@@ -33,7 +31,7 @@ async function getArticles() {
 }
 
 export default async function StudioDashboard() {
-  let articles = await getArticles()
+  let [articles, pinnedSlug] = await Promise.all([getArticles(), getPinnedSlug()])
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16">
@@ -50,30 +48,7 @@ export default async function StudioDashboard() {
         </div>
       </div>
 
-      <ul className="mt-8 flex flex-col gap-4">
-        {articles.length === 0 && (
-          <p className="text-sm text-muted">
-            No articles found.
-          </p>
-        )}
-        {articles.map((article) => (
-          <li
-            key={article.slug}
-            className="border border-rule p-4"
-          >
-            <Link
-              href={`/studio/${article.slug}`}
-              className="font-serif text-xl leading-snug text-heading transition-colors hover:text-accent"
-            >
-              {article.title}
-            </Link>
-            <p className="mt-1 text-sm text-muted">
-              {article.date ? formatDate(article.date) : 'Unknown date'} —{' '}
-              {article.description}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <ArticleList articles={articles} pinnedSlug={pinnedSlug} />
     </div>
   )
 }

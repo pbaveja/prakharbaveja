@@ -6,12 +6,14 @@ import { ArticleStats, ArticleStatsProvider } from '@/components/ArticleStats'
 import { Button } from '@/components/Button'
 import { Band } from '@/components/Frame'
 import { JsonLd } from '@/components/JsonLd'
+import { PinnedLabel } from '@/components/PinnedLabel'
 import {
   GitHubIcon,
   LinkedInIcon,
   EmailIcon,
   PhoneIcon,
 } from '@/components/SocialIcons'
+import pinnedArticle from '@/content/pinned-article.json'
 import avatarImage from '@/images/avatarPrakharSmallBlack.jpeg'
 import logoGoogle from '@/images/logos/google.svg'
 import logoYourSpace from '@/images/logos/yourspace.png'
@@ -24,6 +26,7 @@ import logoTalentBrew from '@/images/logos/talentbrew.png'
 // import image5 from '@/images/photos/image-5.jpg'
 import { getAllArticles } from '@/lib/articles'
 import { siteJsonLd } from '@/lib/jsonLd'
+import { selectHomeArticles } from '@/lib/pinnedArticle'
 import { SITE_DESCRIPTION } from '@/lib/site'
 import { formatDate } from '@/lib/formatDate'
 
@@ -76,6 +79,44 @@ function ArrowRightIcon(props) {
   )
 }
 
+function ArticleMeta({ article, className }) {
+  return (
+    <div
+      className={clsx('flex flex-wrap gap-x-2 text-2xs text-muted', className)}
+    >
+      <time dateTime={article.date}>{formatDate(article.date)}</time>
+      <span aria-hidden="true">·</span>
+      <ArticleStats
+        slug={article.slug}
+        showComments={article.comments !== 'off'}
+      />
+    </div>
+  )
+}
+
+function PinnedArticle({ article }) {
+  return (
+    <Band>
+      {/* Same columns as the lists below, so the description lines up with Work. */}
+      <Link
+        href={`/articles/${article.slug}`}
+        className="group grid grid-cols-1 gap-y-4 py-8 lg:grid-cols-[1.55fr_1fr]"
+      >
+        <div className="px-5 sm:px-8">
+          <PinnedLabel />
+          <h2 className="mt-3.5 text-balance font-serif text-[1.625rem] leading-tight tracking-[-0.02em] text-heading sm:text-4xl sm:leading-tight">
+            <span className="title-link">{article.title}</span>
+          </h2>
+          <ArticleMeta article={article} className="mt-2.5" />
+        </div>
+        <p className="max-w-2xl px-5 font-serif text-[0.9375rem] leading-6 text-muted sm:px-8 lg:pt-[2.125rem]">
+          {article.description}
+        </p>
+      </Link>
+    </Band>
+  )
+}
+
 function ArticleRow({ article, index }) {
   return (
     <li className="border-t border-rule">
@@ -90,14 +131,7 @@ function ArticleRow({ article, index }) {
           <h3 className="font-serif text-[1.1875rem] leading-snug tracking-[-0.01em] text-heading">
             <span className="title-link">{article.title}</span>
           </h3>
-          <div className="mt-1 flex flex-wrap gap-x-2 text-2xs text-muted">
-            <time dateTime={article.date}>{formatDate(article.date)}</time>
-            <span aria-hidden="true">·</span>
-            <ArticleStats
-              slug={article.slug}
-              showComments={article.comments !== 'off'}
-            />
-          </div>
+          <ArticleMeta article={article} className="mt-1" />
         </div>
       </Link>
     </li>
@@ -108,13 +142,11 @@ function WritingList({ articles, total }) {
   return (
     <section className="px-5 py-8 sm:px-8">
       <h2 className="label">Latest writing</h2>
-      <ArticleStatsProvider slugs={articles.map((article) => article.slug)}>
-        <ol className="mt-5">
-          {articles.map((article, index) => (
-            <ArticleRow key={article.slug} article={article} index={index} />
-          ))}
-        </ol>
-      </ArticleStatsProvider>
+      <ol className="mt-5">
+        {articles.map((article, index) => (
+          <ArticleRow key={article.slug} article={article} index={index} />
+        ))}
+      </ol>
       <Button href="/articles" className="mt-5">
         Read all writing ({total})
         <ArrowRightIcon className="h-4 w-4 stroke-current" />
@@ -278,7 +310,12 @@ function Photos() {
 
 export default async function Home() {
   let allArticles = await getAllArticles()
-  let articles = allArticles.slice(0, 5)
+  let { pinned, latest } = selectHomeArticles(
+    allArticles,
+    pinnedArticle.slug,
+    5,
+  )
+  let shown = pinned ? [pinned, ...latest] : latest
 
   return (
     <>
@@ -335,11 +372,14 @@ export default async function Home() {
         </div>
       </Band>
       {/* <Photos /> */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr]">
-        <WritingList articles={articles} total={allArticles.length} />
-        <Resume />
-        {/* <Newsletter /> */}
-      </div>
+      <ArticleStatsProvider slugs={shown.map((article) => article.slug)}>
+        {pinned && <PinnedArticle article={pinned} />}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr]">
+          <WritingList articles={latest} total={allArticles.length} />
+          <Resume />
+          {/* <Newsletter /> */}
+        </div>
+      </ArticleStatsProvider>
     </>
   )
 }

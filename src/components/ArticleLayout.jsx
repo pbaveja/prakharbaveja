@@ -59,12 +59,12 @@ export function ArticleLayout({ article, children }) {
                 <ShareButton
                   slug={slug}
                   title={article.title}
-                  className="sm:ml-auto"
+                  className="ml-auto hidden sm:block"
                 />
               )}
             </div>
           </header>
-          <Prose className="mt-8" data-mdx-content>
+          <Prose className="prose-article mt-8" data-mdx-content>
             {children}
           </Prose>
         </article>

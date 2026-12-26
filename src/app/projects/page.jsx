@@ -22,7 +22,7 @@ const projects = [
   },
   {
   	name: 'Hubhopper Studio',
-  	description: 'A podcast hosting platform catered for the Indian creators, handling creation, RSS generation, distribution and anlytics all under one roof.',
+  	description: 'A podcast hosting platform catered for the Indian creators, handling creation, RSS generation, distribution and analytics all under one roof.',
   	image: '/images/hh-studio.png',
   	logo: logoHubhopper,
   	link: { href: 'https://studio.hubhopper.com', label: 'studio.hubhopper.com' },
@@ -46,7 +46,7 @@ const projects = [
   },
   {
   	name: 'Enhans',
-  	description: 'Made the porfolio website for the Enhans project that is a collaboration between 8 students from Srishti School of Art, Design and Technology and NIMHANS, dealing with doctor patient communication',
+  	description: 'Made the portfolio website for the Enhans project that is a collaboration between 8 students from Srishti School of Art, Design and Technology and NIMHANS, dealing with doctor patient communication',
   	image: '/images/enhans-cover.png',
   	logo: logoEnhans,
   	link: { href: 'https://enhans.co.in/', label: 'enhans.co.in' },
@@ -54,7 +54,7 @@ const projects = [
   },
   {
   	name: 'HTML5 Asteroid Game',
-  	description: 'Recreating the retro Asteroid game in HTML5 and JS. Intially developed by Atari.',
+  	description: 'Recreating the retro Asteroid game in HTML5 and JS. Initially developed by Atari.',
   	link: { href: 'https://pbaveja.github.io/HTML5-Asteroid-Game/', label: 'github.io' },
   	image: '/images/asteroids.png',
   	logo: logoRocket,
@@ -69,7 +69,7 @@ const projects = [
   },
   {
   	name: 'XML Parser and Podcast Episode Downloader',
-  	description: 'NodeJS script for parsing an RSS into JSON and downloading all it\'s episodes into a folder. Displays progress and uses promises to avoid concurrent HTTP connections errors.',
+  	description: 'NodeJS script for parsing an RSS into JSON and downloading all its episodes into a folder. Displays progress and uses promises to avoid concurrent HTTP connection errors.',
   	link: { href: 'https://github.com/pbaveja/node-rss-parse-download', label: 'github.io' },
   	logo: logoArrowsRound,
    technologyTags: ['NodeJS']
@@ -85,7 +85,7 @@ export default function Projects() {
   return (
     <SimpleLayout
       title="The completed projects, works in progress, those unfortunately sidelined, and all other projects I’ve worked on."
-      intro="I’ve worked on tons of little projects over the years but these are the ones that are somewhat worth showcasing. Some of them are open source, so if you see something that piques your interest, check out the code let me know what you think."
+      intro="I’ve worked on tons of little projects over the years but these are the ones that are somewhat worth showcasing. Some of them are open source, so if you see something that piques your interest, check out the code and let me know what you think."
       flush
     >
       <RuledGrid>

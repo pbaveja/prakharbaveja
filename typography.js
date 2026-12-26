@@ -290,5 +290,42 @@ module.exports = function typographyStyles({ theme }) {
         },
       },
     },
+    // Long-form reading: serif paragraphs and lists. Code, tables, captions and
+    // diagrams stay monospace. Comments use plain `prose`.
+    article: {
+      css: {
+        'p, li': {
+          fontFamily: theme('fontFamily.serif').join(', '),
+          fontSize: '1.125rem',
+          lineHeight: '1.875rem',
+        },
+        p: {
+          marginTop: theme('spacing.6'),
+          marginBottom: theme('spacing.6'),
+        },
+        li: {
+          marginTop: theme('spacing.3'),
+          marginBottom: theme('spacing.3'),
+        },
+        h2: {
+          marginTop: theme('spacing.16'),
+        },
+        h3: {
+          marginTop: theme('spacing.12'),
+        },
+        ':is(h2, h3) + *': {
+          marginTop: 0,
+        },
+        'blockquote p': {
+          fontSize: '1.1875rem',
+        },
+        'figcaption p': {
+          margin: 0,
+          fontFamily: 'inherit',
+          fontSize: 'inherit',
+          lineHeight: 'inherit',
+        },
+      },
+    },
   }
 }

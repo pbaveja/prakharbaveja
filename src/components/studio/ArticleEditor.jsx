@@ -299,7 +299,10 @@ export function ArticleEditor({ mode, slug: initialSlug, sha, initialValues }) {
                 Rendering…
               </p>
             ) : (
-              <Prose dangerouslySetInnerHTML={{ __html: previewHtml }} />
+              <Prose
+                className="prose-article"
+                dangerouslySetInnerHTML={{ __html: previewHtml }}
+              />
             )}
           </div>
         )}
